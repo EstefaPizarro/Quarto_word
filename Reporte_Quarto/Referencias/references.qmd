@@ -1,0 +1,14 @@
+# References {.unnumbered}
+
+<!-- References added from references.bib file -->
+
+```{=tex}
+\begingroup
+\raggedright
+```
+::: {#refs}
+:::
+
+```{=tex}
+\endgroup
+```

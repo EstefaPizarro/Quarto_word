@@ -1,0 +1,45 @@
+project:
+  type: book
+lang: es
+
+version: "Draft v0.1"
+book:
+  title: "Title"
+  # subtitle: "Short Subtitle"
+
+  author: 
+    name: Autor
+    affiliations:
+      - name: Instituto Nacional de Estadísticas
+        group: Subdepartamento de Diseño de Marcos y Muestras
+        department: Departamento de Metodologías e Innovación Estadística
+  date: 30 September 2025
+  date-format: "MMMM YYYY"
+
+  chapters:
+    - index.qmd
+    - Contenido_Reporte/1_Introduccion.qmd
+    - Contenido_Reporte/2_Metodologia.qmd
+    - Contenido_Reporte/3_Resultados.qmd
+    - Contenido_Reporte/4_Discusion.qmd
+    - Contenido_Reporte/5_Conclusion.qmd
+    - Referencias/references.qmd
+  appendices:
+    - Contenido_Reporte/Appendix.qmd
+
+# References, citation format
+bibliography: Referencias/references.bib
+csl: Referencias/apa.csl
+link-citations: false
+
+# Formatting
+format:
+ docx:
+    reference-doc: Referencias/custom_reference_doc2.docx   
+    toc: false
+    toc-title: "Tabla de Contenidos"
+    toc-depth: 3
+    number-sections: true
+    number-depth: 3
+
+
