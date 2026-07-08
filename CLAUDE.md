@@ -38,21 +38,21 @@ git commit -m "mensaje del commit"
 git push
 ```
 
-## Known issue: reference-doc needs manual fixing after every render
+## Fixed: reference-doc was missing styles Pandoc needs
 
-`custom_reference_doc2/3/4.docx` (all three) are missing two Word paragraph styles that Pandoc applies automatically, so the rendered `.docx` doesn't inherit the template's formatting in those two spots — the source of most manual touch-up after `quarto render`:
+`custom_reference_doc2/3/4.docx` were missing two Word paragraph styles that Pandoc applies automatically, so the rendered `.docx` fell back to Word's generic defaults instead of the template's formatting in those spots — the source of most manual touch-up after `quarto render`:
 
 - **`Bibliography`** — applied to every reference-list entry (from `::: {#refs} :::` in `references.qmd`).
 - **`First Paragraph`** — applied to the first paragraph right after *every* heading in the book.
 
-Since these style names aren't defined in the template, Word falls back to its own generic defaults instead of the document's fonts/spacing. Confirmed via `word/styles.xml` inside each `.docx` vs. the styles actually referenced in a rendered `_book/Title.docx`.
+Fixed directly in the `.docx` XML (`word/styles.xml`) by adding both styles, `basedOn` the existing body-text style (`Textoindependiente`/Body Text) so they inherit its font/color/justification: `Bibliography` adds a 0.5" hanging indent + left alignment (APA reference-list format), `First Paragraph` just zeroes `spacing before`. Verified end-to-end by installing Quarto CLI locally and running a real `quarto render`: the merged output docx now defines both styles and no `w:pStyle`/`w:rStyle` referenced anywhere in the rendered document is left undefined.
 
-**Fix (do this in Word, not by hand-editing XML):** open each reference-doc, Home > Styles > New Style, create styles named exactly `Bibliography` and `First Paragraph` (English names — Pandoc matches on the internal `w:name`, regardless of Word's UI language), based on the existing body-text style (`Textoindependiente`/Body Text). Give `Bibliography` a hanging indent (APA-style reference list); give `First Paragraph` no space-before/first-line indent. Save and re-render.
+If further tweaks to these two styles are needed (e.g. different indent), edit them in Word directly (Home > Styles) rather than hand-editing the XML again — Word can now find them by name.
 
 ## Notes
 
 - `book.lang` is `es` but chapter headings/content are currently in English — check with the user which language a given edit should be in rather than assuming.
 - All prose in the chapter files is Lorem-Ipsum-style placeholder text; don't treat it as real content to preserve when editing structure.
 - `.Rproj.user/` (RStudio's local state cache) is currently tracked in git and changes on every RStudio session; it's noise in diffs and not project content.
-- `Reporte_Quarto/Contenido_Reporte/Appendix.qmd` has a typo: `## Classes definition## ` (stray trailing `##`).
 - Pandoc's `docx` writer always writes section numbers (`number-sections: true`) as literal text prepended to the heading, not as Word-native multilevel-list numbering — if someone reorders sections by hand in Word afterward, the numbers won't auto-update. This is a Pandoc limitation, not a template bug.
+- Quarto isn't installed system-wide in every environment; the portable Linux tarball (`quarto-cli` GitHub releases, `*-linux-amd64.tar.gz`) needs no root and is enough to run `quarto render`/`quarto preview` for verification.
