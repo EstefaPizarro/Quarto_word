@@ -16,6 +16,6 @@ Dixi omni quas re se poni is eram. Una mundo tangi sub tam capax porro vel talia
 
 # Nota metodológica {.unnumbered .unlisted}
 
-The Working Papers of the Instituto Nacional de Estadísticas (INE) are aimed at researchers, academics, students, and specialists in economic matters, with the goal of providing a comprehensive analysis of key conceptual, analytical, and methodological aspects of the statistical products produced by the institution. In this way, they contribute to the exchange of ideas among the various components of the National Statistical System. The interpretations and opinions expressed in the Working Papers are solely those of the authors and collaborators and do not necessarily reflect the official viewpoint of the INE or the institutions to which the document collaborators belong.
+The Working Papers of XX are aimed at researchers, academics, students, and specialists in economic matters, with the goal of providing a comprehensive analysis of key conceptual, analytical, and methodological aspects of the statistical products produced by the institution. In this way, they contribute to the exchange of ideas among the various components of the National Statistical System. The interpretations and opinions expressed in the Working Papers are solely those of the authors and collaborators and do not necessarily reflect the official viewpoint of XX or the institutions to which the document collaborators belong.
 
 # Abreviations {.unnumbered .unlisted}
