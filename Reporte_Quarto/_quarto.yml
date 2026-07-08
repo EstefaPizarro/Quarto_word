@@ -7,12 +7,8 @@ book:
   title: "Title"
   # subtitle: "Short Subtitle"
 
-  author: 
+  author:
     name: Autor
-    affiliations:
-      - name: Instituto Nacional de Estadísticas
-        group: Subdepartamento de Diseño de Marcos y Muestras
-        department: Departamento de Metodologías e Innovación Estadística
   date: 30 September 2025
   date-format: "MMMM YYYY"
 
